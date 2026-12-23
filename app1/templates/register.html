@@ -1,0 +1,137 @@
+{% extends 'common.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ===== Register Form Styling ===== */
+.register-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 45px;
+    background: linear-gradient(135deg, #ffffff, #f5f7ff);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+}
+.register-container:hover {
+    transform: translateY(-5px);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.register-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222;
+}
+.register-header p {
+    font-size: 15px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.form-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.input-field label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: 0.3s ease;
+}
+.input-field input:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 8px rgba(23,162,184,0.3);
+}
+
+.btn-register {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #17a2b8, #0d7682);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-register:hover {
+    background: linear-gradient(135deg, #0d7682, #08525a);
+    transform: scale(1.02);
+}
+
+.extra-links {
+    text-align: center;
+    margin-top: 15px;
+}
+.extra-links a {
+    color: #17a2b8;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.extra-links a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="register-container">
+    <div class="register-header">
+        <h2>Create Account</h2>
+        <p>Fill in the details to get started.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+            <div class="input-field">
+                <label>Username</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="input-field">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-field">
+                <label>Phone</label>
+                <input type="number" name="phone" placeholder="Enter your phone" required>
+            </div>
+            <div class="input-field">
+                <label>Address</label>
+                <input type="text" name="address" placeholder="Enter your address" required>
+            </div>
+            <div class="input-field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create a password" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-register">Register Now</button>
+    </form>
+
+    <div class="extra-links">
+        <p>Already have an account? <a href="{% url 'login1' %}">Login</a></p>
+    </div>
+</div>
+
+{% if message %}
+<script>alert("{{message}}")</script>
+{% endif %}
+{% endblock %}

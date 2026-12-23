@@ -1,0 +1,147 @@
+{% extends 'common.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ===== Feedback Form Styling (Red-White Theme) ===== */
+.feedback-container {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 18px;
+    border: 2px solid #dc3545;
+    box-shadow: 0 10px 25px rgba(220, 53, 69, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feedback-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(220, 53, 69, 0.25);
+}
+
+.feedback-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.feedback-header h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #dc3545;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.feedback-header p {
+    font-size: 16px;
+    color: #555;
+    margin-top: 5px;
+}
+
+.form-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.input-field label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #dc3545;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.input-field input,
+.input-field textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+.input-field input:focus,
+.input-field textarea:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #dc3545, #b71c1c);
+    transition: background 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+.btn-submit:hover {
+    background: linear-gradient(135deg, #b71c1c, #8a1515);
+    transform: scale(1.02);
+    box-shadow: 0 6px 14px rgba(220, 53, 69, 0.4);
+}
+</style>
+
+<div class="feedback-container">
+    <div class="feedback-header">
+        <h2>Feedback</h2>
+        <p>We value your thoughts — help us improve your shopping experience!</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% if a %}
+            <div class="input-field">
+                <label>Username</label>
+                <input type="text" name="name" value="{{data.name}}" readonly>
+            </div>
+            <div class="input-field">
+                <label>Email</label>
+                <input type="email" name="email" value="{{data.email}}" readonly>
+            </div>
+            <div class="input-field">
+                <label>Phone</label>
+                <input type="number" name="phone" value="{{data.phone}}" readonly>
+            </div>
+            <div class="input-field">
+                <label>Feedback</label>
+                <textarea name="feedback" placeholder="Type your feedback..." required></textarea>
+            </div>
+            {% else %}
+            <div class="input-field">
+                <label>Username</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="input-field">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-field">
+                <label>Phone</label>
+                <input type="number" name="phone" placeholder="Enter your phone" required>
+            </div>
+            <div class="input-field">
+                <label>Feedback</label>
+                <textarea name="feedback" placeholder="Type your feedback..." required></textarea>
+            </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Feedback</button>
+    </form>
+</div>
+
+{% if message %}
+<script>alert("{{message}}")</script>
+{% endif %}
+{% endblock %}

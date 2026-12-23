@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Payment...</title>
+</head>
+
+<body>
+    <h3>Redirecting to Razorpay…</h3>
+
+    <!-- Razorpay Core JS -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        var options = {
+            key: "{{ razorpay_merchant_key }}",      // Your Razorpay Key ID
+            amount: {{ razorpay_amount }},           // Amount in paisa
+            currency: "{{ currency }}",
+            name: "E-commerce App",
+            description: "Order Payment",
+            order_id: "{{ razorpay_order_id }}",     // Razorpay order id
+
+            // Must match your urls.py path for user_payment view
+            callback_url: "{% url 'user_payment' %}",
+
+            prefill: {
+                name: "{{ user.name }}",
+                email: "{{ user.email }}",
+                contact: "{{ user.phone }}"
+            },
+
+            theme: {
+                color: "#c82333"
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+
+        // Error handling
+        rzp1.on('payment.failed', function (response){
+            alert("Payment Failed: " + response.error.description);
+            window.location.href = "{% url 'checkout' %}"; // redirect to checkout on fail
+        });
+
+        // Open Razorpay popup automatically
+        rzp1.open();
+    </script>
+</body>
+</html>

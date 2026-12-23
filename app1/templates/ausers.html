@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaceUp | Users</title>
+  <link rel="shortcut icon" href="{% static 'images/logo.png' %}" type="image/x-icon">
+  <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
+  <style>
+    /* Sidebar Styling */
+    .sidebar {
+      background-color: #b71c1c !important;
+      color: white !important;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 260px;
+      z-index: 10;
+    }
+
+    .sidebar a {
+      color: white !important;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: rgba(255, 255, 255, 0.15) !important;
+      border-radius: 6px;
+    }
+
+    .main-wrapper {
+      background-color: #ffe5e5 !important;
+      min-height: 100vh;
+      margin-left: 260px;
+      padding: 20px;
+    }
+
+    .users-table {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .users-table th {
+      background: #f8d7da; /* light red */
+      font-weight: bold;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .users-table td {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .users-table tr:hover {
+      background-color: #fff3f3;
+    }
+
+    h2.page-title {
+      color: #b71c1c;
+      margin-bottom: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="page-flex">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-start">
+      <div class="sidebar-head">
+        <a href="{% url 'index' %}" class="logo-wrapper" title="LaceUp Home">
+          <span class="icon logo" aria-hidden="true"></span>
+          <div class="logo-text">
+            <span class="logo-title">LaceUp</span>
+            <span class="logo-subtitle">Admin</span>
+          </div>
+        </a>
+        <button class="sidebar-toggle transparent-btn" title="Menu" type="button">
+          <span class="sr-only">Toggle menu</span>
+          <span class="icon menu-toggle" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sidebar-body">
+        <ul class="sidebar-body-menu">
+          <li><a href="{% url 'admin_dashboard' %}"><span class="icon home"></span>Dashboard</a></li>
+          <li><a href="{% url 'product_list' %}"><span class="icon document"></span>Products</a></li>
+          <li><a href="{% url 'category_list' %}"><span class="icon document"></span>Categories</a></li>
+          <li><a href="{% url 'order_list' %}"><span class="icon document"></span>Orders</a></li>
+            <li><a href="{% url 'product_report' %}"><span  class="icon document"></span>Product Report</a></li>
+
+          <li><a class="active" href="{% url 'user_list' %}"><span class="icon user-3"></span>Users</a></li>
+          <li><a href="{% url 'admin_profile' %}"><span class="icon setting"></span>Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-user">
+        <span class="sidebar-user-img">
+          <div class="circle-avatar">A</div>
+        </span>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user__title">{{ request.user.username }}</span>
+          <span class="sidebar-user__subtitle">Administrator</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <h2 class="page-title">Registered Users</h2>
+    <div class="users-table table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+           <td>
+  <a href="{% url 'user_orders' user.id %}" style="color:#b71c1c; font-weight:bold; text-decoration:none;">
+    {{ user.name }}
+  </a>
+</td>
+
+
+            <td>{{ user.email }}</td>
+
+            <td>{{ user.phone }}</td>
+            <td>{{ user.address }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center text-muted">No Users Registered</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

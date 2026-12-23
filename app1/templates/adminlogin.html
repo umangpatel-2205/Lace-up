@@ -1,0 +1,126 @@
+
+<style>
+/* ===== Admin Login Page ===== */
+.admin-login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: #fff;
+}
+
+.admin-login-box {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 2px solid #E30613;
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(227, 6, 19, 0.15);
+    padding: 40px 35px;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #E30613;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.admin-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.input-field {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-field input:focus {
+    border-color: #E30613;
+    box-shadow: 0 0 8px rgba(227, 6, 19, 0.3);
+}
+
+.btn-admin-login {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: #E30613;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-admin-login:hover {
+    background: #b90510;
+    transform: scale(1.02);
+}
+
+.back-link {
+    margin-top: 15px;
+    display: inline-block;
+    font-size: 14px;
+    color: #E30613;
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="admin-login-container">
+    <div class="admin-login-box">
+        <div class="admin-logo">Admin Login</div>
+        <div class="admin-subtitle">Enter your credentials to access the dashboard</div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="input-field">
+                <label for="admin-username">Username</label>
+                <input type="text" name="username" id="admin-username" placeholder="Enter admin username" required>
+            </div>
+
+            <div class="input-field">
+                <label for="admin-password">Password</label>
+                <input type="password" name="password" id="admin-password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn-admin-login">Login</button>
+        </form>
+
+          </div>
+</div>
+
+{% if message %}
+<script>alert("{{message}}")</script>
+{% endif %}
+

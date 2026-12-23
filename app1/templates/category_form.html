@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
+  <style>
+    body {
+      background: #ffe5e5;
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #b71c1c;
+    }
+    .btn-save {
+      background: #b71c1c;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: #ccc;
+      color: black;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="form-container">
+  <h2>{{ title }}</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn-save">Save</button>
+    <a href="{% url 'category_list' %}" class="btn-cancel">Cancel</a>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+{% extends 'common.html' %}
+{% block content %}
+<br>
+<div class="col py-3">
+  <section style="background-color: #f8f9fa;">
+    <div class="container py-5">
+      <div class="row">
+        <!-- Left Side: Product Image -->
+        <div class="col-md-6 d-flex justify-content-center align-items-center">
+          <div class="card shadow-sm" style="border:none;">
+            <img src="{{ data.img.url }}" class="card-img-top"
+                 style="height: 400px; object-fit: contain; background:#fff; padding:10px; border-radius:10px;">
+          </div>
+        </div>
+
+        <!-- Right Side: Product Details -->
+        <div class="col-md-6">
+          <div class="card-body">
+            <h2 class="card-title" style="font-weight: 700; color:#222;">{{ data.name }}</h2>
+            <p><strong>Brand:</strong> {{ data.brand|default:"N/A" }}</p>
+            <p><strong>Category:</strong> {{ data.category }}</p>
+
+         {% if data.discount %}
+  <h5 class="text-danger fw-bold">₹ {{ data.discounted_price }}</h5>
+  <p class="text-muted mb-1" style="text-decoration: line-through; color:red;">₹ {{ data.price }}</p>
+{% else %}
+  <h5 class="fw-bold text-dark">₹ {{ data.price }}</h5>
+{% endif %}
+
+
+
+            <p class="card-text mt-3" style="font-size: 1.1rem; color:#444;">
+              {{ data.description }}
+            </p>
+
+            {% if data.size_stock %}
+            <strong>Available Sizes:</strong>
+            <div style="margin-top: 5px;">
+              {% for size, stock in data.size_stock.items %}
+                <span class="size-option {% if stock == 0 %}disabled{% endif %}"
+                      data-stock="{{ stock }}"
+                      data-size="{{ size }}"
+                      style="display:inline-block;
+                             background:#fff;
+                             border:1px solid #ccc;
+                             padding:5px 12px;
+                             margin:4px;
+                             border-radius:6px;
+                             cursor:pointer;
+                             {% if stock == 0 %}opacity:0.5; cursor:not-allowed;{% endif %}">
+                  {{ size }}
+                </span>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Buy Now Form -->
+            <!-- Buy Now Form -->
+<form method="GET" action="{% url 'checkout_single' %}" id="buyForm" class="mt-4">
+  {% csrf_token %}
+  <input type="hidden" name="id" value="{{ data.id }}">
+  <input type="hidden" name="selected_size" id="selectedSize">
+  <input type="hidden" name="quantity" id="quantityInput" value="1">
+
+  <div class="form-group mb-3">
+    <label><strong>Quantity:</strong></label>
+    <input class="form-control" type="number" id="quantityInput" name="quantity"
+           min="1" value="1" required>
+  </div>
+
+  <button type="submit" class="btn btn-dark btn-lg w-100 mt-3" id="buyButton" disabled>
+    🛒 Proceed to Checkout
+  </button>
+</form>
+
+<script>
+const sizeOptions = document.querySelectorAll('.size-option');
+const selectedSizeInput = document.getElementById('selectedSize');
+const quantityInput = document.getElementById('quantityInput');
+const buyButton = document.getElementById('buyButton');
+
+sizeOptions.forEach(option => {
+  option.addEventListener('click', function () {
+    const stock = parseInt(this.dataset.stock);
+    if (stock === 0) return;
+
+    // Reset styles
+    sizeOptions.forEach(o => {
+      o.style.background = "#fff";
+      o.style.color = "#000";
+      o.style.border = "1px solid #ccc";
+    });
+
+    // Highlight selected size
+    this.style.background = "#28a745";
+    this.style.color = "#fff";
+    this.style.border = "1px solid #28a745";
+
+    selectedSizeInput.value = this.dataset.size;
+    quantityInput.max = stock;
+    quantityInput.value = 1;
+
+    buyButton.disabled = false;
+  });
+});
+</script>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const sizeOptions = document.querySelectorAll('.size-option');
+const selectedSizeInput = document.getElementById('selectedSize');
+const quantityInput = document.getElementById('quantityInput');
+const buyButton = document.getElementById('buyButton');
+
+sizeOptions.forEach(option => {
+  option.addEventListener('click', function () {
+    const stock = parseInt(this.dataset.stock);
+    if (stock === 0) return;
+
+    // Reset styles
+    sizeOptions.forEach(o => {
+      o.style.background = "#fff";
+      o.style.color = "#000";
+      o.style.border = "1px solid #ccc";
+    });
+
+    // Highlight selected size
+    this.style.background = "#28a745";
+    this.style.color = "#fff";
+    this.style.border = "1px solid #28a745";
+
+    selectedSizeInput.value = this.dataset.size;
+    quantityInput.max = stock;
+    quantityInput.value = 1;
+
+    buyButton.disabled = false;
+    buyButton.innerText = "🛒 Proceed to Checkout";
+    buyButton.classList.remove("btn-secondary");
+    buyButton.classList.add("btn-dark");
+  });
+});
+</script>
+{% endblock %}

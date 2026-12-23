@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
+  <style>
+    body {
+      background-color: #ffe5e5; /* light red background like dashboard */
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #b71c1c;
+      margin-bottom: 25px;
+    }
+
+    form p {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #b71c1c;
+      box-shadow: 0 0 4px rgba(183,28,28,0.3);
+    }
+
+    button {
+      background: #b71c1c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s ease;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background: #a31616;
+    }
+
+    a.cancel-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #b71c1c;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #b71c1c;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    a.cancel-btn:hover {
+      background: #b71c1c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Product: {{ product.name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save Changes</button>
+      <a href="{% url 'product_list' %}" class="cancel-btn">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>

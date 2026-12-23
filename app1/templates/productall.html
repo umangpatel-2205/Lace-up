@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  .product-card { transition: all 0.3s ease-in-out; }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+  .product-card img { transition: transform 0.3s ease; }
+  .product-card:hover img { transform: scale(1.05); }
+  .btn-danger { background: linear-gradient(90deg, #ff4d4d, #d90429); border: none; font-weight: 500; }
+  .btn-danger:hover { background: linear-gradient(90deg, #d90429, #ff4d4d); }
+  .btn-outline-dark { border-width: 2px; }
+  .btn-outline-dark:hover { background: #000; color: #fff; }
+  .qty-control { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 5px; }
+  .qty-control input { width: 40px; text-align: center; }
+  .qty-control button { width: 30px; height: 30px; }
+</style>
+
+<div class="container py-4">
+  <!-- Product Display -->
+  <div class="row">
+    {% for i in data %}
+      <div class="col-md-4 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden product-card">
+          <div class="position-relative bg-white d-flex align-items-center justify-content-center" style="height:280px;">
+            <img src="{{ i.img.url }}" alt="{{ i.name }}" class="img-fluid p-3" style="max-height:100%; object-fit:contain;">
+          </div>
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">{{ i.name }}</h5>
+            <p class="text-muted small">{{ i.category }}</p>
+            <p class="text-muted small mb-2">{{ i.description|truncatewords:12 }}</p>
+            {% if i.discount %}
+              <p class="fw-bold text-danger fs-5 mb-1">₹ {{ i.discounted_price }}</p>
+              <p class="text-muted small mb-3" style="text-decoration: line-through; color:red;">₹ {{ i.price }}</p>
+            {% else %}
+              <p class="fw-bold text-danger fs-5 mb-3">₹ {{ i.price }}</p>
+            {% endif %}
+          </div>
+
+          <div class="card-footer bg-white border-0 text-center">
+            <div class="d-grid gap-2 mb-2">
+              <a href="{% url 'productget1' i.id %}" class="btn btn-outline-dark rounded-pill">View Details</a>
+            </div>
+
+            {% if cart_dict.i.id %}
+              <div class="qty-control" data-product-id="{{ i.id }}" data-item-id="{{ cart_dict.i.id.item_id }}">
+                <button class="qty-btn" data-action="decrease">-</button>
+                <input type="text" class="qty-input" value="{{ cart_dict.i.id.quantity }}" readonly>
+                <button class="qty-btn" data-action="increase">+</button>
+              </div>
+            {% else %}
+              <button class="btn btn-danger add-to-cart" data-product-id="{{ i.id }}">Add to Cart</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+  $(".add-to-cart").click(function(){
+    let productId = $(this).data("product-id");
+    let btn = $(this);
+    $.post("{% url 'add_to_cart_ajax' %}", {
+      'product_id': productId,
+      'quantity': 1,
+      'csrfmiddlewaretoken': '{{ csrf_token }}'
+    }, function(data){
+      if(data.status == "success"){
+        // Replace button with qty control
+        btn.replaceWith(`<div class="qty-control" data-product-id="${productId}" data-item-id="${data.item_id}">
+          <button class="qty-btn" data-action="decrease">-</button>
+          <input type="text" class="qty-input" value="${data.quantity}" readonly>
+          <button class="qty-btn" data-action="increase">+</button>
+        </div>`);
+      }
+    });
+  });
+
+  $(document).on("click", ".qty-btn", function(){
+    let parent = $(this).closest(".qty-control");
+    let itemId = parent.data("item-id");
+    let input = parent.find(".qty-input");
+    let qty = parseInt(input.val());
+    let action = $(this).data("action");
+    if(action == "increase") qty += 1;
+    else qty -= 1;
+
+    $.post("{% url 'update_cart_ajax' %}", {
+      'item_id': itemId,
+      'quantity': qty,
+      'csrfmiddlewaretoken': '{{ csrf_token }}'
+    }, function(data){
+      if(data.status == "updated"){
+        input.val(data.quantity);
+      } else if(data.status == "removed"){
+        parent.replaceWith(`<button class="btn btn-danger add-to-cart" data-product-id="${data.item_id}">Add to Cart</button>`);
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

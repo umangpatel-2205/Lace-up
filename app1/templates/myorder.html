@@ -1,0 +1,42 @@
+{% extends 'common.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2>My Orders</h2>
+  <p>User: {{ a }}</p>
+
+  {% if orders %}
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>Order ID</th>
+          <th>Order Date</th>
+          <th>Amount</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.orderDate|date:"M d, Y H:i" }}</td>
+          <td>₹ {{ order.orderAmount }}</td>
+          <td>{{ order.paymentMethod }}</td>
+          <td>{{ order.status }}</td>
+         <td>
+            <a href="{% url 'order_detail' order.id %}" class="btn btn-danger btn-sm">
+              View Details
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No orders found.</p>
+  {% endif %}
+</div>
+{% endblock %}

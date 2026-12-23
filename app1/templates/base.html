@@ -1,0 +1,230 @@
+{% extends 'common.html' %}
+{% load static %}
+{% block content %}
+<style>
+  /* Carousel */
+  .carousel-item img {
+    height: 500px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* Section Titles */
+  h2.section-title {
+    font-weight: 800;
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #E30613, #ff4d4d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Cards Hover Effect */
+  .hover-card {
+    transition: all 0.3s ease;
+  }
+  .hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  /* Product Badges */
+  .badge-new {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #E30613;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
+  /* About Section */
+  .about-section {
+    background: linear-gradient(to right, #fff, #ffecec);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Features */
+  .feature-box {
+    padding: 25px;
+    border-radius: 20px;
+    background: #fff;
+    transition: 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .feature-box:hover {
+    background: #ffecec;
+    transform: scale(1.05);
+  }
+  .feature-box i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+</style>
+
+<!-- Hero / Carousel Section -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+     <img src="/media/product/banner1.jpg" alt="Lace Up Logo">
+     <div class="carousel-caption d-none d-md-block">
+        <h1 class="fw-bold">Step Into Style</h1>
+        <p>Discover Sneakers, Sports & More</p>
+        <a href="#categories" class="btn btn-danger fw-bold px-4 rounded-pill">Shop Now</a>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="/media/product/banner2.png" alt="Lace Up Logo">
+      <div class="carousel-caption d-none d-md-block">
+        <h1 class="fw-bold">Run With Confidence</h1>
+        <p>Premium Running Shoes for Every Athlete</p>
+        <a href="#categories" class="btn btn-light fw-bold px-4 rounded-pill">Explore</a>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+     <img src="/media/product/banner3.jpg" alt="Lace Up Logo">
+     <div class="carousel-caption d-none d-md-block">
+        <h1 class="fw-bold">Make Every Step Count</h1>
+        <p>Formal, Casual & Everyday Styles</p>
+        <a href="#categories" class="btn btn-danger fw-bold px-4 rounded-pill">Browse Collection</a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Categories Section -->
+<div id="categories" class="container py-5">
+  <h2 class="text-center section-title">Explore Our Collection</h2>
+  <div class="row">
+    {% for i in data %}
+    <div class="col-md-4 col-lg-3 mb-4">
+      <div class="card shadow-lg border-0 h-100 rounded-4 hover-card position-relative">
+        <img src="{{ i.img.url }}" class="card-img-top" alt="{{ i.categoryname }}" style="height:250px; object-fit:cover; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold text-dark">{{ i.categoryname }}</h5>
+          <a href="{% url 'productfilter1' i.id %}" class="btn btn-danger mt-2 px-4 rounded-pill fw-bold">View Products</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Featured Products -->
+<div class="container py-5">
+  <h2 class="text-center fw-bold mb-5" style="color:#E30613;">UP-AND-COMING</h2>
+  <div class="row">
+
+    <!-- Product 1 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card shadow border-0 h-100 rounded-4 hover-card">
+        <img src="/media/product/s1.jpeg" class="card-img-top" alt="Nike Air Zoom" style="height:250px; object-fit:cover;">
+        <div class="card-body text-center">
+          <h6 class="fw-bold text-dark">Nike Air Zoom</h6>
+          <p class="text-muted mb-1">₹ 4,999</p>
+          <a href="#" class="btn btn-outline-danger rounded-pill px-3">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card shadow border-0 h-100 rounded-4 hover-card">
+        <img src="/media/product/s4.jpeg" class="card-img-top" alt="Adidas UltraBoost" style="height:250px; object-fit:cover;">
+        <div class="card-body text-center">
+          <h6 class="fw-bold text-dark">Adidas UltraBoost</h6>
+          <p class="text-muted mb-1">₹ 5,499</p>
+          <a href="#" class="btn btn-outline-danger rounded-pill px-3">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card shadow border-0 h-100 rounded-4 hover-card">
+        <img src="/media/product/s6.jpeg" class="card-img-top" alt="Puma Ignite" style="height:250px; object-fit:cover;">
+        <div class="card-body text-center">
+          <h6 class="fw-bold text-dark">Puma Ignite</h6>
+          <p class="text-muted mb-1">₹ 3,999</p>
+          <a href="#" class="btn btn-outline-danger rounded-pill px-3">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card shadow border-0 h-100 rounded-4 hover-card">
+        <img src="/media/product/s7.jpeg" class="card-img-top" alt="Reebok Flex" style="height:250px; object-fit:cover;">
+        <div class="card-body text-center">
+          <h6 class="fw-bold text-dark">Reebok Flex</h6>
+          <p class="text-muted mb-1">₹ 3,499</p>
+          <a href="#" class="btn btn-outline-danger rounded-pill px-3">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- About Section -->
+<div class="py-5">
+  <div class="container about-section text-center">
+    <h2 class="section-title">About Lace-Up</h2>
+    <p class="mx-auto" style="max-width: 700px; font-size:1.1rem;">
+      At <b>Lace-Up</b>, we believe the right shoes can transform your confidence.
+      From sneakers to formal shoes, we bring you a wide collection of top brands,
+      ensuring style, comfort, and unbeatable quality.
+
+          With <b>1000+ satisfied customers</b> across India, Lace-Up has become a trusted name
+          for footwear lovers who want to stay ahead in fashion while enjoying comfort all day long.
+
+
+    </p>
+
+  </div>
+</div>
+
+<!-- Features -->
+<div class="container py-5">
+  <h2 class="text-center section-title">Why Shop With Us?</h2>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="fa-solid fa-shoe-prints text-danger"></i>
+        <h5 class="fw-bold">Premium Quality</h5>
+        <p>Only authentic brands with the best materials for lasting comfort.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="fa-solid fa-truck-fast text-danger"></i>
+        <h5 class="fw-bold">Fast Delivery</h5>
+        <p>Get your favorite pair delivered right to your doorstep quickly.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-box">
+        <i class="fa-solid fa-heart text-danger"></i>
+        <h5 class="fw-bold">Loved by Customers</h5>
+        <p>Thousands of happy customers trust us for their footwear needs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

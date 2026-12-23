@@ -1,0 +1,220 @@
+{% extends 'common.html' %}
+
+{% block content %}
+<style>
+  body { font-family: 'Poppins', sans-serif; background: #fff; }
+
+  /* Hero Section */
+  .about-hero {
+    height: 60vh;
+    background: linear-gradient(135deg, #ff0000, #b30000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    animation: fadeInDown 1s ease-in-out;
+  }
+  .about-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    animation: zoomIn 1s ease-in-out;
+  }
+  .about-hero p {
+    font-size: 1.3rem;
+    margin-top: 10px;
+    opacity: 0.9;
+    animation: fadeInUp 1.2s ease-in-out;
+  }
+
+  /* Section Styling */
+  .section { padding: 70px 0; }
+  .section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 800;
+    color: #222;
+    position: relative;
+    text-transform: uppercase;
+  }
+  .section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #ff0000;
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Story Section */
+  .story {
+    background: #fff;
+    border-left: 5px solid #ff0000;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    max-width: 950px;
+    margin: auto;
+    animation: fadeIn 1s ease-in-out;
+  }
+  .story p { font-size: 1.2rem; color: #444; line-height: 1.7; }
+
+  /* Mission & Vision */
+  .mission { background: #fff5f5; }
+  .mission-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ff0000;
+    transition: transform .3s ease, box-shadow .3s ease;
+    text-align: center;
+  }
+  .mission-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255,0,0,0.2);
+  }
+  .mission-box i {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    color: #ff0000;
+  }
+
+  /* Team Section */
+  .team-member {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform .3s ease, box-shadow .3s ease;
+    text-align: center;
+  }
+  .team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(255,0,0,0.15);
+  }
+  .team-member i { color: #ff0000; }
+  .team-member h5 { font-weight: bold; margin-top: 12px; color: #222; }
+  .team-member p { color: #777; font-size: 1rem; }
+
+  /* CTA Section */
+  .cta {
+    background: #ff0000;
+    padding: 70px 20px;
+    text-align: center;
+    color: white;
+    border-radius: 12px;
+    max-width: 950px;
+    margin: 60px auto;
+    box-shadow: 0 8px 25px rgba(255,0,0,0.25);
+    animation: fadeInUp 1s ease-in-out;
+  }
+  .cta h2 { font-size: 2.2rem; font-weight: bold; margin-bottom: 15px; }
+  .cta p { font-size: 1.2rem; margin-bottom: 20px; }
+  .cta button {
+    background: white;
+    color: #ff0000;
+    border: 2px solid #fff;
+    padding: 12px 35px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all .3s ease;
+  }
+  .cta button:hover {
+    background: #fff5f5;
+    transform: scale(1.05);
+  }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes zoomIn { from { transform: scale(0.9); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+</style>
+
+<!-- Hero -->
+<div class="about-hero">
+  <div>
+    <h1>About Lace-Up</h1>
+    <p>Stepping Up Your Style Since 2025 👟</p>
+  </div>
+</div>
+
+<!-- Our Story -->
+<div class="section">
+  <div class="story">
+    <h2>Our Story</h2>
+    <p>
+      <b>Lace-Up</b> was created with one mission – to bring the trendiest, most comfortable, and affordable shoes to every sneaker lover.
+      From casual sneakers to running shoes, we believe everyone deserves to look stylish while staying comfortable.
+    </p>
+    <p>
+      We work directly with top manufacturers to ensure premium quality at the best prices, making us one of the most loved online shoe stores.
+    </p>
+  </div>
+</div>
+
+<!-- Mission & Vision -->
+<div class="mission section">
+  <div class="container">
+    <h2>Our Mission & Vision</h2>
+    <div class="row text-center">
+      <div class="col-md-6 mb-4">
+        <div class="mission-box">
+          <i class="fa-solid fa-bullseye"></i>
+          <h5>Our Mission</h5>
+          <p>To make high-quality, trendy footwear accessible to everyone, everywhere.</p>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="mission-box">
+          <i class="fa-solid fa-eye"></i>
+          <h5>Our Vision</h5>
+          <p>To be the go-to online destination for every shoe lover looking for style, comfort, and value.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Team Section -->
+<div class="team section container">
+  <h2 class="text-center">Meet The Lace-Up Team</h2>
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="team-member">
+        <i class="fa-solid fa-user-tie fa-3x"></i>
+        <h5>Prinsi Prajapati</h5>
+        <p>Founder & CEO</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="team-member">
+        <i class="fa-solid fa-user-gear fa-3x"></i>
+        <h5>Arjun Malhotra</h5>
+        <p>Head of Operations</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="team-member">
+        <i class="fa-solid fa-bullhorn fa-3x"></i>
+        <h5>Simran Verma</h5>
+        <p>Marketing Lead</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Step Into the Lace-Up World</h2>
+  <p>Find the perfect pair of shoes for every occasion – shop now and stay ahead in style.</p>
+  <button>Shop Now</button>
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+  <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
+  <style>
+    body {
+      background-color: #ffe5e5;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #b71c1c;
+      margin-bottom: 25px;
+    }
+    form p {
+      margin-bottom: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .btn {
+      background: #b71c1c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .btn:hover {
+      background: #a31616;
+    }
+    a.cancel-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #b71c1c;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #b71c1c;
+      font-weight: bold;
+    }
+    a.cancel-btn:hover {
+      background: #b71c1c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Add New Product</h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Save Product</button>
+      <a href="{% url 'product_list' %}" class="cancel-btn">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>

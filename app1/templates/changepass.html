@@ -1,0 +1,99 @@
+{% extends 'common.html' %}
+{% block content %}
+{% load static %}
+<br><br><br>
+<div class="min-h-screen bg-white flex justify-center items-center py-10 px-4">
+    <div class="bg-white shadow-xl rounded-2xl max-w-lg w-full p-8 border-t-4 border-red-600">
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold text-gray-800 text-center mb-6"> Change Password</h1>
+        <p class="text-gray-600 text-center mb-6">Keep your account secure by updating your password regularly.</p>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Old Password -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Old Password</label>
+                <div class="relative">
+                    <input type="password" name="oldpass" id="oldpass" placeholder="Enter old password"
+                        class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    <span class="absolute right-3 top-3 cursor-pointer text-gray-500" onclick="togglePassword('oldpass')">👁</span>
+                </div>
+            </div>
+
+            <!-- New Password -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">New Password</label>
+                <div class="relative">
+                    <input type="password" name="newpass" id="newpass" placeholder="Enter new password"
+                        class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+                        oninput="checkStrength(this.value)">
+                    <span class="absolute right-3 top-3 cursor-pointer text-gray-500" onclick="togglePassword('newpass')">👁</span>
+                </div>
+                <!-- Password Strength Bar -->
+                <div class="mt-2">
+                    <div id="strengthBar" class="h-2 w-full bg-gray-200 rounded-lg"></div>
+                    <p id="strengthText" class="text-sm mt-1 text-gray-600"></p>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Confirm Password</label>
+                <div class="relative">
+                    <input type="password" name="newpass1" id="newpass1" placeholder="Re-enter new password"
+                        class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    <span class="absolute right-3 top-3 cursor-pointer text-gray-500" onclick="togglePassword('newpass1')">👁</span>
+                </div>
+            </div>
+<br>
+            <!-- Submit Button -->
+          <button type="submit"
+        style="background-color: #e53935; color: white;"
+        class="w-full font-semibold py-3 rounded-lg transition transform hover:scale-[1.02]">
+    Update Password
+</button>
+
+
+
+        </form>
+
+        {% if message %}
+        <div class="mt-4 text-center text-red-600 font-semibold">{{ message }}</div>
+        {% endif %}
+    </div>
+</div>
+<br>
+<br>
+
+<br>
+
+
+
+
+<!-- Password Toggle & Strength Script -->
+<script>
+function togglePassword(id) {
+    let input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+function checkStrength(password) {
+    const strengthBar = document.getElementById("strengthBar");
+    const strengthText = document.getElementById("strengthText");
+    let strength = 0;
+
+    if (password.length >= 6) strength++;
+    if (password.match(/[A-Z]/)) strength++;
+    if (password.match(/[0-9]/)) strength++;
+    if (password.match(/[^A-Za-z0-9]/)) strength++;
+
+    let colors = ["bg-gray-200", "bg-red-500", "bg-yellow-500", "bg-green-500"];
+    let texts = ["Too Weak", "Weak", "Moderate", "Strong"];
+
+    strengthBar.className = `h-2 w-full rounded-lg ${colors[strength]}`;
+    strengthText.textContent = texts[strength] || "";
+}
+</script>
+
+{% endblock %}
