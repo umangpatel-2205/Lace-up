@@ -1,6 +1,6 @@
 # Lace-up – E-commerce Website
 
-A Django e-commerce web application built during my Python Developer internship at Brainy Beam.
+A Django e-commerce web application built during my Python Developer internship at BrainyBeam Info-Tech Pvt. Ltd.
 
 ## Features
 - User registration and login
